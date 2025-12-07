@@ -1,11 +1,19 @@
 import Link from "next/link";
+import Image from "next/image"
 
 export default function PostCard({image, author, date, href, title, description}){
     return(
         <div className="flex flex-wrap">
             <div className="mb-4 w-full shrink-0 grow-0 basis-auto md:mb-0 md:w-2/12">
                 <div className="relative mb-6 overflow-hidden rounded-lg bg-cover bg-no-repeat shadow-lg">
-                    <img src={image} className="w-full" />
+                    <Image 
+                        src={image}
+                        alt={title}
+                        width={300}
+                        height={200}
+                        className="w-full"
+                    />
+                    
                         <Link href={href}>
                             <div className="absolute top-0 right-0 left-0 h-full w-full overflow-hidden bg-fixed opacity-0 transition duration-300 ease-in-out hover:opacity-100 bg-[hsla(0,0%,98.4%,.15)]"></div>
                         </Link>

@@ -1,7 +1,7 @@
 import Heading from "@/components/Heading";
 import { getPost, getSlugs } from "@/lib/post";
 import ShereLinkButton from "../../../components/ShereLinkButton";
-
+import Image from "next/image";
 
 
 // import { marked }
@@ -37,7 +37,13 @@ export default async function BelajarNextJsPage(props){
                 <ShereLinkButton></ShereLinkButton> 
             </div>
             
-            <img src={post.image} width={640} height={360} className="mb-2 rounded" alt="" />
+            <Image 
+                src={post.image}
+                width={640}
+                height={360}
+                className="mb-2 rounded"
+                alt={post.title} // ✔ tambahkan alt
+            />
             
             {/* <p>Hello world, this is next.js app</p>  */}
             <article className="max-w-screen-sm prose" dangerouslySetInnerHTML={{ __html: post.body}}></article>

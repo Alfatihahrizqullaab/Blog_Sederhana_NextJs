@@ -14,9 +14,6 @@ export default async function BlogPage(){
                 <li>
                     <Link href='/blog/belajar-nextjs'>Belajar Next Js</Link>
                 </li>
-                <li>
-                    <Link href='/blog/latihan-route-next'>Latihan Route NEXT</Link>
-                </li>
             </ul>
 
             {posts.map((post) => {

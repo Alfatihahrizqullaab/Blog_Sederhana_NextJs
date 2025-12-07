@@ -1,53 +1,67 @@
-  import { readFile, readdir } from "fs/promises";
-  import path from "path";
-  import { marked } from "marked";
-  import matter from "gray-matter";
+import qs from "qs";
+import { marked } from "marked";
+
+const BACKEND_URL = "http://localhost:1337";
+
+export async function getPost(slug) {
+  const { data } = await fetchPosts({
+    filters: { slug: { $eq: slug } },
+    populate: { image: { fields: ["url"] } },
+    pagination: { pageSize: 1, withCount: false },
+  });
+
+  const item = data[0];
+  if (!item) return null;
+
+  return {
+    ...toPost(item), // FIXED: item not {item}
+    body: marked(item.body || "", { headerIds: false, mangle: false }),
+  };
+}
+
+export async function getSlugs() {
+  const { data } = await fetchPosts({
+    fields: ["slug"],
+    sort: ["publishedAt:desc"],
+    pagination: { pageSize: 100 },
+  });
+
+  return data.map((post) => post.slug); 
+}
 
 
-  // fungsi mengambil data yang ada pada file makedown 
-  export async function getPost(slug) {
-    const filePath = path.join(process.cwd(), "content", "blog", `${slug}.md`);
+export async function getAllPost() {
+  const { data } = await fetchPosts({
+    fields: ["slug", "title", "description", "publishedAt", "body", "author"],
+    populate: { image: { fields: ["url"] } },
+    sort: ["publishedAt:desc"],
+    pagination: { pageSize: 3 },
+  });
 
-    const text = await readFile(filePath, "utf8");
-
-    const { content, data } = matter(text);
-    const body = marked(content);
-
-    return {
-      title: data.title,
-      image: data.image,
-      description: data.description,
-      author: data.author,
-      date: data.date,
-      slug,
-      body,
-    };
-  }
-
-  // function agar bisa digenerte oleh next
-  export async function getSlugs() {
-    const dir = path.join(process.cwd(), "content", "blog");
-    const files = await readdir(dir);
-
-    const slugs = files
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => f.replace(".md", ""));
-
-    return slugs; // ← WAJIB
-  }
-
-  // fungsi membuat sebuah perulangan yang ada pada post
-  export async function getAllPost() {
-    const slugs = await getSlugs();
-
-    const posts = [];
-
-    for(const slug of slugs){
-      const post = await getPost(slug);
-      posts.push(post)
-    }
-
-    return posts;
-  }
+  return data.map(toPost); // FIXED
+}
 
 
+async function fetchPosts(parameters) {
+  const url =
+    BACKEND_URL +
+    "/api/posts?" +
+    qs.stringify(parameters, { encodeValuesOnly: true });
+
+  const response = await fetch(url);
+  return await response.json();
+}
+
+
+function toPost(item) {
+  return {
+    slug: item.slug,              // FIXED
+    title: item.title,            // FIXED
+    description: item.description,
+    author: item.author,
+    date: item.publishedAt?.slice(0, 10),
+    image: item.image?.url
+      ? BACKEND_URL + item.image.url
+      : null,                     // FIXED
+  };
+}

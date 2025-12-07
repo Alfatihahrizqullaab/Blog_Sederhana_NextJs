@@ -1,0 +1,14 @@
+/** @type {import('next').NextConfig} */
+module.exports = {
+    images: {
+        unoptimized: true,
+        remotePatterns: [
+            {
+                protocol: "http",
+                hostname: "localhost",
+                port: "1337",
+                pathname: "/uploads/**"
+            }
+        ]
+    }
+};

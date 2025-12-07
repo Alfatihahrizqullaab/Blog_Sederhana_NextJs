@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": 9,
+      "documentId": "icclvq7k19acn2yki5k5r3jq",
+      "slug": "alfarizz",
+      "title": "Alfarizz",
+      "description": "Saya merupakan mahasiswa UMDP angkatan 2025",
+      "publishedAt": "2025-12-07T01:48:12.463Z",
+      "body": "Ya, itu saja",
+      "author": "alfa",
+      "image": {
+        "id": 2,
+        "documentId": "gr7k0wk26uyrdne2bidsn3aj",
+        "url": "/uploads/Alfa_98ba43735d.jpg"
+      }
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "pageSize": 1
+    }
+  }
+}
